@@ -2272,6 +2272,9 @@
       state.secretKey = secret;
       localStorage.setItem('EKASIR_GAS_URL', url);
       localStorage.setItem('EKASIR_SECRET_KEY', secret);
+      localStorage.removeItem('EKASIR_SWR_INIT');
+      localStorage.removeItem('EKASIR_CURRENT_STAFF');
+      localStorage.removeItem('EKASIR_ACTIVE_SHIFT');
 
       closeModal('modal-setup-connection');
       showToast('Koneksi disimpan. Mengambil data toko...', 'success');
