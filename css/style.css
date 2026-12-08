@@ -1,0 +1,208 @@
+/* ==========================================================================
+   E-Kasir By Rash Studio - Main Stylesheet (Light & Dark Mode Adaptive)
+   Standar: Tailwind CSS Extension, Mobile Ergonomic (44px min), Thermal Print
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --color-primary: #059669;
+  --color-primary-dark: #047857;
+  --color-primary-light: #10b981;
+  --receipt-width: 58mm;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar (Light & Dark) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Touch Friendly Utilities */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Mobile Bottom Sheet Drawer */
+.bottom-sheet {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(100%);
+}
+.bottom-sheet.open {
+  transform: translateY(0%);
+}
+
+/* Animasi Fade & Modal */
+.modal-backdrop {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Animasi Transisi Halus */
+.transition-smooth {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Keypad Grid untuk Login PIN & Uang Kasir */
+.keypad-btn {
+  height: 58px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  transition: all 0.1s ease;
+}
+.keypad-btn:hover {
+  background-color: #e2e8f0;
+}
+.keypad-btn:active {
+  transform: scale(0.95);
+}
+
+.dark .keypad-btn {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+.dark .keypad-btn:hover {
+  background-color: #334155;
+}
+
+/* Badge Efek */
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   FORMAT CETAK STRUK THERMAL (@media print)
+   Mendukung Kertas 58mm dan 80mm
+   ========================================================================== */
+#receipt-print-area {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receipt-print-area,
+  #receipt-print-area * {
+    visibility: visible;
+  }
+
+  #receipt-print-area {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--receipt-width);
+    margin: 0;
+    padding: 2mm;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.35;
+  }
+
+  @page {
+    margin: 0;
+    size: auto;
+  }
+}
+
+.receipt-divider {
+  border-top: 1px dashed #000;
+  margin: 4px 0;
+}
+
+.receipt-divider-double {
+  border-top: 2px dashed #000;
+  margin: 5px 0;
+}
+
+/* ==========================================================================
+   SPLASH SCREEN ENTRANCE ANIMATION
+   ========================================================================== */
+@keyframes splashLogoPop {
+  0% { opacity: 0; transform: scale(0.65) translateY(14px); }
+  65% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes splashTextRise {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splashProgressFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.splash-logo-anim {
+  animation: splashLogoPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-text-anim {
+  opacity: 0;
+  animation: splashTextRise 0.55s ease-out 0.2s forwards;
+}
+
+.splash-bar-anim {
+  animation: splashProgressFill 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#app-splash-screen {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#app-splash-screen.splash-hide {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
